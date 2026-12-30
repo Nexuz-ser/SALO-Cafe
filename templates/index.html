@@ -39,28 +39,12 @@
   <main class="card">
     <!-- Top-Left Header: Logo Badge & Brand Name -->
     <header class="brand-header">
-      <div class="logo-badge" aria-label="Salo Caffe Logo">
-        <svg viewBox="0 0 48 48" class="logo-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M27.5 13.5C24.5 11.2 19 11.8 17.5 15.5C16.1 19 20.5 21.3 23.5 23.2C26.5 25.1 28.5 27.8 26.8 31.5C25.1 35.1 19.2 35.6 15.8 33.2"
-            stroke="#FFFFFF"
-            stroke-width="2.6"
-            stroke-linecap="round"
-          />
-          <path
-            d="M34.2 18.2C31.5 15.2 26.2 16 24.2 20.5C22.2 25 23.8 31.2 28.5 32.8C31.6 33.9 34.4 32.2 35.8 29.5"
-            stroke="#FFFFFF"
-            stroke-width="2.2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M12.5 27.5C14.8 25.8 19.5 23.5 25.5 20.2"
-            stroke="#FFFFFF"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            opacity="0.9"
-          />
-        </svg>
+      <div class="logo-badge">
+        <img
+          src="{{ url_for('static', filename='images/OIP.webp') }}"
+          alt="Salo Caffe Logo"
+          class="logo-img"
+        />
       </div>
       <h1 class="brand-title">
         Salo Caffe <span class="brand-amp">&amp;</span> Restaurant
@@ -119,133 +103,13 @@
         </footer>
       </section>
 
-      <!-- Right Content Area: Flat Editorial Line-Art Café Illustration -->
+      <!-- Right Content Area: Uploaded Café Illustration -->
       <section class="illustration-panel">
-        <svg
+        <img
+          src="{{ url_for('static', filename='images/crew.jpeg') }}"
+          alt="Illustration of a waiter serving three seated customers at Salo Caffe & Restaurant"
           class="cafe-illustration"
-          viewBox="0 0 480 320"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Illustration of a waiter serving three seated customers at Salo Caffe & Restaurant"
-        >
-          <!-- Background Window -->
-          <rect x="64" y="34" width="352" height="162" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-          <rect x="74" y="44" width="332" height="142" fill="#E4F0F6" stroke="#111827" stroke-width="1.4" />
-          <line x1="108" y1="68" x2="128" y2="52" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
-          <line x1="112" y1="84" x2="144" y2="58" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-          <line x1="348" y1="90" x2="366" y2="75" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
-          <line x1="354" y1="104" x2="378" y2="85" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-
-          <!-- Left Chair -->
-          <path d="M52 146 L68 232 L134 232" stroke="#111827" stroke-width="1.6" fill="#FFFFFF" />
-          <rect x="62" y="218" width="76" height="14" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-          <line x1="72" y1="232" x2="64" y2="302" stroke="#111827" stroke-width="1.6" />
-          <line x1="126" y1="232" x2="132" y2="302" stroke="#111827" stroke-width="1.6" />
-
-          <!-- Center Chair Seat -->
-          <rect x="176" y="216" width="84" height="14" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-
-          <!-- Right Chair -->
-          <path d="M446 146 L432 232 L366 232" stroke="#111827" stroke-width="1.6" fill="#FFFFFF" />
-          <rect x="362" y="218" width="76" height="14" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-          <line x1="376" y1="232" x2="368" y2="302" stroke="#111827" stroke-width="1.6" />
-          <line x1="428" y1="232" x2="438" y2="302" stroke="#111827" stroke-width="1.6" />
-
-          <!-- Left Seated Woman -->
-          <g id="customer-left">
-            <path d="M132 224 L152 294 L182 294 L168 232 Z" fill="#111827" />
-            <ellipse cx="164" cy="296" rx="14" ry="5" fill="#111827" />
-            <ellipse cx="178" cy="296" rx="14" ry="5" fill="#111827" />
-            <path d="M74 128 C72 106, 94 96, 114 106 C126 112, 128 134, 114 146 L76 140 Z" fill="#111827" />
-            <circle cx="106" cy="128" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <rect x="108" y="122" width="11" height="7" rx="1.5" fill="none" stroke="#111827" stroke-width="1.3" />
-            <path d="M114 134 C117 136, 120 135, 121 132" stroke="#111827" stroke-width="1.3" stroke-linecap="round" />
-            <path d="M84 148 L124 148 L134 218 L76 218 Z" fill="#FF6200" stroke="#111827" stroke-width="1.6" />
-            <path d="M104 148 L118 148 L122 192 L106 192 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.2" />
-            <path d="M98 164 L138 188 L178 192 L176 202 L134 202 L88 178 Z" fill="#FF6200" stroke="#111827" stroke-width="1.5" />
-            <path d="M178 191 L194 191 C198 191, 198 201, 192 201 L176 201 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.4" />
-          </g>
-
-          <!-- Center Seated Man -->
-          <g id="customer-center">
-            <rect x="196" y="232" width="24" height="60" fill="#111827" />
-            <rect x="224" y="232" width="24" height="60" fill="#111827" />
-            <rect x="192" y="288" width="28" height="10" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <rect x="222" y="288" width="28" height="10" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <path d="M188 106 C188 86, 224 84, 226 106 C226 112, 220 116, 214 114 C206 110, 196 116, 188 112 Z" fill="#111827" />
-            <rect x="194" y="106" width="28" height="32" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <circle cx="204" cy="119" r="1.4" fill="#111827" />
-            <circle cx="215" cy="119" r="1.4" fill="#111827" />
-            <path d="M206 128 C209 131, 214 131, 216 128" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M168 156 L192 142 L226 142 L248 156 L246 216 L172 216 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <path d="M196 143 L209 158 L222 143" fill="none" stroke="#111827" stroke-width="1.6" />
-            <path d="M170 162 L182 198 L206 198" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M244 162 L232 196 L214 196" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-
-          <!-- Waiter Standing Behind Table -->
-          <g id="waiter">
-            <path d="M286 226 L278 292 L298 292 L308 226 Z" fill="#111827" />
-            <path d="M312 226 L318 292 L338 292 L334 226 Z" fill="#111827" />
-            <ellipse cx="284" cy="296" rx="16" ry="5" fill="#111827" />
-            <path d="M282 54 C278 40, 294 28, 312 32 C328 35, 336 48, 326 62 L286 64 Z" fill="#111827" />
-            <circle cx="302" cy="64" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <circle cx="297" cy="62" r="1.4" fill="#111827" />
-            <circle cx="307" cy="62" r="1.4" fill="#111827" />
-            <path d="M298 70 C301 73, 305 73, 308 70" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M270 96 L290 84 L328 84 L350 100 L342 152 L274 152 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <path d="M284 86 L328 86 L336 226 L274 226 Z" fill="#111827" />
-            <circle cx="318" cy="108" r="6" fill="#B84A1A" />
-            <text x="318" y="110.5" text-anchor="middle" font-size="6.5" fill="#FFFFFF" font-family="Georgia, serif">S</text>
-            <path d="M276 112 L262 154 L224 166" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-            <rect x="206" y="160" width="54" height="6" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <path d="M214 160 C216 144, 248 144, 250 160 Z" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <path d="M342 108 L354 134 L318 134" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-            <rect x="282" y="128" width="76" height="5" rx="2" fill="#111827" />
-            <path d="M294 128 L292 118 L308 118 L306 128 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" />
-            <path d="M291 118 C291 110, 309 110, 309 118 Z" fill="#FF6200" stroke="#111827" stroke-width="1.3" />
-            <circle cx="300" cy="109" r="2.2" fill="#B84A1A" />
-            <rect x="322" y="110" width="18" height="18" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <path d="M340 114 C346 114, 346 123, 340 123" fill="none" stroke="#111827" stroke-width="1.5" />
-          </g>
-
-          <!-- Right Seated Woman -->
-          <g id="customer-right">
-            <path d="M322 222 L310 294 L348 294 L366 226 Z" fill="#111827" />
-            <rect x="298" y="290" width="26" height="9" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <rect x="324" y="290" width="26" height="9" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <path d="M368 106 C368 88, 404 88, 412 110 C420 128, 412 144, 402 146 L368 134 Z" fill="#FF6200" stroke="#111827" stroke-width="1.5" />
-            <circle cx="386" cy="120" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <circle cx="381" cy="119" r="1.3" fill="#111827" />
-            <circle cx="390" cy="119" r="1.3" fill="#111827" />
-            <path d="M380 126 C383 129, 387 129, 389 126" stroke="#111827" stroke-width="1.3" stroke-linecap="round" />
-            <path d="M360 156 L378 142 L416 144 L424 216 L366 216 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <path d="M380 162 L352 192 L322 194" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-
-          <!-- White Table -->
-          <g id="table">
-            <rect x="118" y="198" width="256" height="12" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.8" />
-            <line x1="138" y1="210" x2="122" y2="302" stroke="#111827" stroke-width="2" />
-            <line x1="354" y1="210" x2="366" y2="302" stroke="#111827" stroke-width="2" />
-            <rect x="198" y="182" width="16" height="16" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <rect x="278" y="182" width="16" height="16" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <rect x="308" y="192" width="38" height="6" rx="1" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" />
-            <rect x="313" y="184" width="10" height="8" fill="#FF6200" stroke="#111827" stroke-width="1.2" />
-            <rect x="326" y="184" width="10" height="8" fill="#FF6200" stroke="#111827" stroke-width="1.2" />
-          </g>
-
-          <!-- Small Potted Green Plant -->
-          <g id="potted-plant">
-            <path d="M26 276 C12 268, 10 256, 18 250 C24 256, 26 266, 26 276 Z" fill="#65A30D" stroke="#365314" stroke-width="1.1" />
-            <path d="M26 276 C22 260, 26 244, 34 242 C36 254, 32 268, 26 276 Z" fill="#4D7C0F" stroke="#365314" stroke-width="1.1" />
-            <path d="M26 276 C36 268, 46 258, 42 248 C34 254, 30 266, 26 276 Z" fill="#84CC16" stroke="#365314" stroke-width="1.1" />
-            <path d="M26 276 C16 276, 6 270, 8 262 C16 262, 22 268, 26 276 Z" fill="#84CC16" stroke="#365314" stroke-width="1.1" />
-            <polygon points="16,276 36,276 32,300 20,300" fill="#B84A1A" stroke="#7C2D12" stroke-width="1.3" />
-            <rect x="14" y="274" width="24" height="5" rx="1.5" fill="#C25927" stroke="#7C2D12" stroke-width="1.3" />
-          </g>
-        </svg>
+        />
       </section>
     </div>
   </main>

@@ -60,20 +60,19 @@
 }
 
 .logo-badge {
-  display: flex;
-  height: 44px;
-  width: 44px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background-color: var(--salo-rust);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  padding: 0;
+  border-radius: 50%; /* matches the emblem's proportions; use 50% if it was circular */
 }
 
-.logo-svg {
-  height: 32px;
-  width: 32px;
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-title {
@@ -160,7 +159,10 @@
   letter-spacing: 0.025em;
   color: var(--white);
   cursor: pointer;
-  transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition:
+    transform 0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
 }
 
 .btn:hover {
@@ -247,7 +249,9 @@
   z-index: 50;
   transform: translate(-50%, 16px);
   opacity: 0;
-  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.3s ease-out;
 }
 
 .toast--visible {
@@ -367,7 +371,19 @@
   }
 
   .illustration-panel {
-    width: 50%;
-    justify-content: flex-end;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cafe-illustration {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 16px;
+    mix-blend-mode: multiply;
   }
 }
