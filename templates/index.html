@@ -4,39 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Salo Caffe &amp; Restaurant — Time In / Out</title>
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cinzel for the elegant small-caps/serif brand name & Inter for UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#01223E',
-            'salo-orange': '#FF6200',
-            'salo-rust': '#B84A1A',
-            'salo-window': '#E4F0F6',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            brand: ['Cinzel', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="relative min-h-screen w-full overflow-x-hidden bg-navy font-sans flex items-center justify-center p-4 sm:p-8 lg:p-12">
-
+<body class="page-body">
   <!-- Background Topographic Wave Lines (Left & Bottom-Left) -->
   <svg
-    class="pointer-events-none fixed inset-0 h-full w-full select-none"
+    class="bg-waves"
     viewBox="0 0 1440 900"
     preserveAspectRatio="xMinYMax slice"
     fill="none"
@@ -51,24 +30,17 @@
       <path d="M-50 610 C 25 600, 55 660, 95 710 C 135 760, 215 765, 275 815 C 335 865, 390 885, 425 960" stroke-opacity="0.18" stroke-width="1.8" />
       <path d="M-40 730 C 35 730, 80 795, 145 835 C 210 875, 285 880, 330 960" stroke-opacity="0.16" stroke-width="1.8" />
       <path d="M-30 830 C 45 840, 110 890, 185 960" stroke-opacity="0.14" stroke-width="1.8" />
-      <!-- Extra sweeping lower-center contours -->
       <path d="M360 960 C 380 860, 460 800, 540 815 C 620 830, 670 900, 700 960" stroke-opacity="0.14" stroke-width="1.6" />
       <path d="M510 960 C 535 820, 640 740, 760 765 C 880 790, 930 880, 960 960" stroke-opacity="0.1" stroke-width="1.5" />
     </g>
   </svg>
 
   <!-- Main Centered White Card -->
-  <main
-    class="relative z-10 w-full max-w-[1000px] bg-white rounded-[36px] shadow-[0_24px_60px_rgba(0,0,0,0.38)] px-6 py-7 sm:px-10 sm:py-8 md:px-12 md:py-10 overflow-hidden"
-  >
+  <main class="card">
     <!-- Top-Left Header: Logo Badge & Brand Name -->
-    <header class="flex items-center gap-3 mb-6 md:mb-4">
-      <!-- Circular Burnt-Orange Logo Badge with Stylized SC Monogram -->
-      <div
-        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-salo-rust shadow-sm"
-        aria-label="Salo Caffe Logo"
-      >
-        <svg viewBox="0 0 48 48" class="h-8 w-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <header class="brand-header">
+      <div class="logo-badge" aria-label="Salo Caffe Logo">
+        <svg viewBox="0 0 48 48" class="logo-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M27.5 13.5C24.5 11.2 19 11.8 17.5 15.5C16.1 19 20.5 21.3 23.5 23.2C26.5 25.1 28.5 27.8 26.8 31.5C25.1 35.1 19.2 35.6 15.8 33.2"
             stroke="#FFFFFF"
@@ -90,21 +62,19 @@
           />
         </svg>
       </div>
-      <h1 class="font-brand text-[17px] sm:text-[19px] tracking-[0.04em] text-[#111827] font-semibold">
-        Salo Caffe <span class="italic font-normal">&amp;</span> Restaurant
+      <h1 class="brand-title">
+        Salo Caffe <span class="brand-amp">&amp;</span> Restaurant
       </h1>
     </header>
 
     <!-- Card Body: Left (Controls) & Right (Illustration) -->
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-6">
-
+    <div class="card-body">
       <!-- Left Content Area -->
-      <section class="w-full lg:w-[50%] flex flex-col items-center lg:items-start lg:pl-2">
+      <section class="controls-panel">
         <!-- Live Digital Clock -->
-        <div class="flex items-center justify-center lg:justify-start gap-3.5 sm:gap-4 mb-2.5">
-          <!-- Crisp Black Clock Icon -->
+        <div class="clock-row">
           <svg
-            class="h-11 w-11 sm:h-12 sm:w-12 shrink-0 text-black"
+            class="clock-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -116,44 +86,22 @@
             <circle cx="12" cy="12" r="9.5"></circle>
             <polyline points="12 6.8 12 12 15.8 14.2"></polyline>
           </svg>
-          <time
-            id="live-clock"
-            class="text-[34px] sm:text-[42px] md:text-[44px] leading-none font-extrabold tracking-tight text-black tabular-nums whitespace-nowrap"
-          >
-            11:50:00 AM
-          </time>
+          <time id="live-clock" class="clock-time">11:50:00 AM</time>
         </div>
 
         <!-- Live Date -->
-        <p
-          id="live-date"
-          class="text-[19px] sm:text-[22px] font-medium text-[#1F2937] mb-7 sm:mb-8 text-center lg:text-left lg:pl-14"
-        >
-          Thursday December 31, 2026
-        </p>
+        <p id="live-date" class="clock-date">Thursday December 31, 2026</p>
 
         <!-- Action Buttons (Side-by-side Pill Buttons) -->
-        <div class="flex w-full max-w-[420px] flex-row items-center justify-center lg:justify-start gap-4 sm:gap-5 mb-7 sm:mb-8">
-          <button
-            id="btn-in"
-            type="button"
-            class="flex-1 rounded-full bg-salo-orange px-6 py-3 sm:py-3.5 text-[18px] sm:text-[19px] font-bold tracking-wide text-white shadow-[0_6px_16px_rgba(255,98,0,0.3)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#e85900] hover:shadow-[0_10px_22px_rgba(255,98,0,0.38)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-salo-orange/30"
-          >
-            IN
-          </button>
-          <button
-            id="btn-out"
-            type="button"
-            class="flex-1 rounded-full bg-navy px-6 py-3 sm:py-3.5 text-[18px] sm:text-[19px] font-bold tracking-wide text-white shadow-[0_6px_16px_rgba(1,34,62,0.28)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#02325b] hover:shadow-[0_10px_22px_rgba(1,34,62,0.38)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-navy/30"
-          >
-            OUT
-          </button>
+        <div class="action-group">
+          <button id="btn-in" type="button" class="btn btn-in">IN</button>
+          <button id="btn-out" type="button" class="btn btn-out">OUT</button>
         </div>
 
         <!-- Address Footer -->
-        <footer class="flex items-center justify-center lg:justify-start gap-2.5 text-[#111827]">
+        <footer class="address-footer">
           <svg
-            class="h-6 w-6 shrink-0 text-salo-rust"
+            class="pin-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -165,16 +113,16 @@
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
-          <span class="text-[11px] sm:text-[12px] font-medium tracking-[0.03em] uppercase leading-snug">
+          <span class="address-text">
             E. Rodriguez Corner Ilang-Ilang St. 1920 Taytay, Philippines
           </span>
         </footer>
       </section>
 
       <!-- Right Content Area: Flat Editorial Line-Art Café Illustration -->
-      <section class="w-full lg:w-[50%] flex items-end justify-center lg:justify-end">
+      <section class="illustration-panel">
         <svg
-          class="w-full max-w-[460px] h-auto"
+          class="cafe-illustration"
           viewBox="0 0 480 320"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -184,7 +132,6 @@
           <!-- Background Window -->
           <rect x="64" y="34" width="352" height="162" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
           <rect x="74" y="44" width="332" height="142" fill="#E4F0F6" stroke="#111827" stroke-width="1.4" />
-          <!-- Window Diagonal Glass Reflections -->
           <line x1="108" y1="68" x2="128" y2="52" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
           <line x1="112" y1="84" x2="144" y2="58" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
           <line x1="348" y1="90" x2="366" y2="75" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
@@ -205,129 +152,96 @@
           <line x1="376" y1="232" x2="368" y2="302" stroke="#111827" stroke-width="1.6" />
           <line x1="428" y1="232" x2="438" y2="302" stroke="#111827" stroke-width="1.6" />
 
-          <!-- Left Seated Woman (Orange Cardigan & Black Skirt) -->
+          <!-- Left Seated Woman -->
           <g id="customer-left">
-            <!-- Legs & Shoes -->
             <path d="M132 224 L152 294 L182 294 L168 232 Z" fill="#111827" />
             <ellipse cx="164" cy="296" rx="14" ry="5" fill="#111827" />
             <ellipse cx="178" cy="296" rx="14" ry="5" fill="#111827" />
-            <!-- Head & Bob Hair -->
             <path d="M74 128 C72 106, 94 96, 114 106 C126 112, 128 134, 114 146 L76 140 Z" fill="#111827" />
             <circle cx="106" cy="128" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <!-- Glasses -->
             <rect x="108" y="122" width="11" height="7" rx="1.5" fill="none" stroke="#111827" stroke-width="1.3" />
             <path d="M114 134 C117 136, 120 135, 121 132" stroke="#111827" stroke-width="1.3" stroke-linecap="round" />
-            <!-- Body / Orange Cardigan -->
             <path d="M84 148 L124 148 L134 218 L76 218 Z" fill="#FF6200" stroke="#111827" stroke-width="1.6" />
-            <!-- White Inner Shirt -->
             <path d="M104 148 L118 148 L122 192 L106 192 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.2" />
-            <!-- Arm Reaching Table -->
             <path d="M98 164 L138 188 L178 192 L176 202 L134 202 L88 178 Z" fill="#FF6200" stroke="#111827" stroke-width="1.5" />
             <path d="M178 191 L194 191 C198 191, 198 201, 192 201 L176 201 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.4" />
           </g>
 
-          <!-- Center Seated Man (White Sweater & Dark Hair) -->
+          <!-- Center Seated Man -->
           <g id="customer-center">
-            <!-- Legs -->
             <rect x="196" y="232" width="24" height="60" fill="#111827" />
             <rect x="224" y="232" width="24" height="60" fill="#111827" />
             <rect x="192" y="288" width="28" height="10" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
             <rect x="222" y="288" width="28" height="10" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <!-- Hair & Head -->
             <path d="M188 106 C188 86, 224 84, 226 106 C226 112, 220 116, 214 114 C206 110, 196 116, 188 112 Z" fill="#111827" />
             <rect x="194" y="106" width="28" height="32" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <!-- Eyes & Smile -->
             <circle cx="204" cy="119" r="1.4" fill="#111827" />
             <circle cx="215" cy="119" r="1.4" fill="#111827" />
             <path d="M206 128 C209 131, 214 131, 216 128" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-            <!-- Sweater -->
             <path d="M168 156 L192 142 L226 142 L248 156 L246 216 L172 216 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <!-- V-neck Collar -->
             <path d="M196 143 L209 158 L222 143" fill="none" stroke="#111827" stroke-width="1.6" />
-            <!-- Arms on Table -->
             <path d="M170 162 L182 198 L206 198" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
             <path d="M244 162 L232 196 L214 196" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
           </g>
 
           <!-- Waiter Standing Behind Table -->
           <g id="waiter">
-            <!-- Legs -->
             <path d="M286 226 L278 292 L298 292 L308 226 Z" fill="#111827" />
             <path d="M312 226 L318 292 L338 292 L334 226 Z" fill="#111827" />
             <ellipse cx="284" cy="296" rx="16" ry="5" fill="#111827" />
-            <!-- Curly Hair & Head -->
             <path d="M282 54 C278 40, 294 28, 312 32 C328 35, 336 48, 326 62 L286 64 Z" fill="#111827" />
             <circle cx="302" cy="64" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
             <circle cx="297" cy="62" r="1.4" fill="#111827" />
             <circle cx="307" cy="62" r="1.4" fill="#111827" />
             <path d="M298 70 C301 73, 305 73, 308 70" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-            <!-- White Shirt -->
             <path d="M270 96 L290 84 L328 84 L350 100 L342 152 L274 152 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <!-- Black Apron -->
             <path d="M284 86 L328 86 L336 226 L274 226 Z" fill="#111827" />
-            <!-- Tiny Brand Badge on Apron -->
             <circle cx="318" cy="108" r="6" fill="#B84A1A" />
             <text x="318" y="110.5" text-anchor="middle" font-size="6.5" fill="#FFFFFF" font-family="Georgia, serif">S</text>
-            <!-- Waiter Right Arm Holding Dish -->
             <path d="M276 112 L262 154 L224 166" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-            <!-- Served Plate & Dish -->
             <rect x="206" y="160" width="54" height="6" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
             <path d="M214 160 C216 144, 248 144, 250 160 Z" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <!-- Waiter Left Arm Holding Tray -->
             <path d="M342 108 L354 134 L318 134" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
-            <!-- Serving Tray -->
             <rect x="282" y="128" width="76" height="5" rx="2" fill="#111827" />
-            <!-- Cupcake on Tray -->
             <path d="M294 128 L292 118 L308 118 L306 128 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" />
             <path d="M291 118 C291 110, 309 110, 309 118 Z" fill="#FF6200" stroke="#111827" stroke-width="1.3" />
             <circle cx="300" cy="109" r="2.2" fill="#B84A1A" />
-            <!-- Orange Mug on Tray -->
             <rect x="322" y="110" width="18" height="18" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
             <path d="M340 114 C346 114, 346 123, 340 123" fill="none" stroke="#111827" stroke-width="1.5" />
           </g>
 
-          <!-- Right Seated Woman (Orange Hair & White Shirt) -->
+          <!-- Right Seated Woman -->
           <g id="customer-right">
-            <!-- Legs -->
             <path d="M322 222 L310 294 L348 294 L366 226 Z" fill="#111827" />
             <rect x="298" y="290" width="26" height="9" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
             <rect x="324" y="290" width="26" height="9" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
-            <!-- Orange Hair -->
             <path d="M368 106 C368 88, 404 88, 412 110 C420 128, 412 144, 402 146 L368 134 Z" fill="#FF6200" stroke="#111827" stroke-width="1.5" />
-            <!-- Head -->
             <circle cx="386" cy="120" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
             <circle cx="381" cy="119" r="1.3" fill="#111827" />
             <circle cx="390" cy="119" r="1.3" fill="#111827" />
             <path d="M380 126 C383 129, 387 129, 389 126" stroke="#111827" stroke-width="1.3" stroke-linecap="round" />
-            <!-- White Shirt -->
             <path d="M360 156 L378 142 L416 144 L424 216 L366 216 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6" />
-            <!-- Arm Reaching Table -->
             <path d="M380 162 L352 192 L322 194" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
           </g>
 
           <!-- White Table -->
           <g id="table">
             <rect x="118" y="198" width="256" height="12" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.8" />
-            <!-- Table Legs -->
             <line x1="138" y1="210" x2="122" y2="302" stroke="#111827" stroke-width="2" />
             <line x1="354" y1="210" x2="366" y2="302" stroke="#111827" stroke-width="2" />
-            <!-- Orange Coffee Mugs on Table -->
             <rect x="198" y="182" width="16" height="16" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
             <rect x="278" y="182" width="16" height="16" rx="2" fill="#FF6200" stroke="#111827" stroke-width="1.4" />
-            <!-- Small Dessert Tray on Table -->
             <rect x="308" y="192" width="38" height="6" rx="1" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" />
             <rect x="313" y="184" width="10" height="8" fill="#FF6200" stroke="#111827" stroke-width="1.2" />
             <rect x="326" y="184" width="10" height="8" fill="#FF6200" stroke="#111827" stroke-width="1.2" />
           </g>
 
-          <!-- Small Potted Green Plant (Bottom-Left of Table) -->
+          <!-- Small Potted Green Plant -->
           <g id="potted-plant">
-            <!-- Leaves -->
             <path d="M26 276 C12 268, 10 256, 18 250 C24 256, 26 266, 26 276 Z" fill="#65A30D" stroke="#365314" stroke-width="1.1" />
             <path d="M26 276 C22 260, 26 244, 34 242 C36 254, 32 268, 26 276 Z" fill="#4D7C0F" stroke="#365314" stroke-width="1.1" />
             <path d="M26 276 C36 268, 46 258, 42 248 C34 254, 30 266, 26 276 Z" fill="#84CC16" stroke="#365314" stroke-width="1.1" />
             <path d="M26 276 C16 276, 6 270, 8 262 C16 262, 22 268, 26 276 Z" fill="#84CC16" stroke="#365314" stroke-width="1.1" />
-            <!-- Terracotta Pot -->
             <polygon points="16,276 36,276 32,300 20,300" fill="#B84A1A" stroke="#7C2D12" stroke-width="1.3" />
             <rect x="14" y="274" width="24" height="5" rx="1.5" fill="#C25927" stroke="#7C2D12" stroke-width="1.3" />
           </g>
@@ -337,76 +251,13 @@
   </main>
 
   <!-- Subtle Floating Toast Notification (Frontend Only) -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300 ease-out"
-  >
-    <div class="flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy shadow-[0_12px_30px_rgba(0,0,0,0.35)] border border-slate-200">
-      <span id="toast-dot" class="h-2.5 w-2.5 rounded-full bg-salo-orange"></span>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-box">
+      <span id="toast-dot" class="toast-dot toast-dot--in"></span>
       <span id="toast-message">Clocked In</span>
     </div>
   </div>
 
-  <!-- Live Clock, Date & Interactive Button Feedback Script -->
-  <script>
-    (function () {
-      const clockEl = document.getElementById('live-clock');
-      const dateEl = document.getElementById('live-date');
-      const btnIn = document.getElementById('btn-in');
-      const btnOut = document.getElementById('btn-out');
-      const toast = document.getElementById('toast');
-      const toastDot = document.getElementById('toast-dot');
-      const toastMessage = document.getElementById('toast-message');
-
-      let toastTimer = null;
-
-      function formatTime(now) {
-        let hours = now.getHours();
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const seconds = String(now.getSeconds()).padStart(2, '0');
-        const period = hours >= 12 ? 'PM' : 'AM';
-        hours = hours % 12 || 12;
-        return `${hours}:${minutes}:${seconds} ${period}`;
-      }
-
-      function formatDate(now) {
-        const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        const months = [
-          'January', 'February', 'March', 'April', 'May', 'June',
-          'July', 'August', 'September', 'October', 'November', 'December',
-        ];
-        return `${weekdays[now.getDay()]} ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
-      }
-
-      function updateClock() {
-        const now = new Date();
-        clockEl.textContent = formatTime(now);
-        dateEl.textContent = formatDate(now);
-      }
-
-      function showToast(label, colorClass) {
-        const timestamp = formatTime(new Date());
-        toastMessage.textContent = `${label} at ${timestamp}`;
-        toastDot.className = `h-2.5 w-2.5 rounded-full ${colorClass}`;
-
-        toast.classList.remove('opacity-0', 'translate-y-4');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-4');
-        }, 3000);
-      }
-
-      btnIn.addEventListener('click', () => showToast('Clocked In', 'bg-salo-orange'));
-      btnOut.addEventListener('click', () => showToast('Clocked Out', 'bg-navy'));
-
-      updateClock();
-      setInterval(updateClock, 1000);
-    })();
-  </script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </body>
 </html>
